@@ -1,0 +1,193 @@
+:root {
+  --bg-top: #fff0f5;
+  --bg-bottom: #ffd6e7;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --pink-primary: #ff4d8d;
+  --pink-dark: #c9184a;
+  --pink-soft: #ffb3c6;
+  --text-main: #4a1525;
+  --text-muted: #804155;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  color: var(--text-main);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Efek jatuh di background */
+#petals-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.falling-item {
+  position: absolute;
+  top: -40px;
+  font-size: 18px;
+  opacity: 0.75;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Kartu Utama */
+.card-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  width: 100%;
+  background: var(--card-bg);
+  border: 2px solid rgba(255, 143, 179, 0.45);
+  border-radius: 28px;
+  padding: 38px 28px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(201, 24, 74, 0.14);
+  text-align: center;
+}
+
+.top-tag {
+  display: inline-block;
+  background: #ffe5ec;
+  color: var(--pink-dark);
+  border: 1px solid var(--pink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  color: var(--pink-dark);
+  margin-bottom: 12px;
+  min-height: 1.3em;
+}
+
+.cursor {
+  color: var(--pink-primary);
+  animation: blink 0.85s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.lead {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  max-width: 580px;
+  margin: 0 auto 28px;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.memory-box {
+  background: #fff8fa;
+  border: 1px solid #ffccd5;
+  border-radius: 18px;
+  padding: 20px 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.memory-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(255, 77, 141, 0.15);
+}
+
+.emoji {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.memory-box h3 {
+  font-size: 1rem;
+  color: var(--pink-dark);
+  margin-bottom: 6px;
+}
+
+.memory-box p {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.quote-card {
+  background: linear-gradient(135deg, #ffe5ec, #ffd6e0);
+  border-left: 4px solid var(--pink-primary);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 26px;
+  font-style: italic;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  transition: opacity 0.25s ease;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-pink,
+.btn-outline {
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-pink {
+  border: none;
+  background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(255, 77, 141, 0.3);
+}
+
+.btn-pink:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.btn-outline {
+  background: #ffffff;
+  border: 1.5px solid var(--pink-primary);
+  color: var(--pink-dark);
+}
+
+.btn-outline:hover {
+  background: #fff0f5;
+}
